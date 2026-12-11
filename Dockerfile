@@ -11,3 +11,13 @@ RUN comfy model download --url https://huggingface.co/numz/SeedVR2_comfyUI/resol
 
 # copy all input data (like images or videos) into comfyui (uncomment and adjust if needed)
 # COPY input/ /comfyui/input/
+
+# S3/R2 result upload.
+# Keep the stock worker-comfyui handler, then replace the entry that
+# /start.sh runs ("python -u /handler.py") with our patched wrapper.
+# The wrapper fixes two rp_upload defects: missing path-style addressing
+# (required by Cloudflare R2) and a bucket name that defaults to the
+# current month.
+RUN cp /handler.py /stock_handler.py
+COPY handler.py /handler.py
+
